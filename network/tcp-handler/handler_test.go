@@ -244,6 +244,7 @@ func TestIdleTimeoutIsExtended(t *testing.T) {
 
 	message = "hello\n"
 
+	time.Sleep(600 * time.Millisecond)
 	writeCount1, writeError1 := clientConn.Write([]byte(message))
 
 	if writeCount1 == 0 || writeError1 != nil {
@@ -264,6 +265,7 @@ func TestIdleTimeoutIsExtended(t *testing.T) {
 
 	message = "quit\n"
 
+	time.Sleep(600 * time.Millisecond)
 	writeCount2, writeError2 := clientConn.Write([]byte(message))
 
 	if writeCount2 == 0 || writeError2 != nil {
