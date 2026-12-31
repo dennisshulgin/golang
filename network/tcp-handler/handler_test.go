@@ -240,7 +240,7 @@ func TestIdleTimeoutIsExtended(t *testing.T) {
 	go func() {
 		err := HandleConnectionWithTimeout(serverConn, 1*time.Second)
 		ch <- err
-	} ()
+	}()
 
 	message = "hello\n"
 
@@ -248,13 +248,13 @@ func TestIdleTimeoutIsExtended(t *testing.T) {
 
 	if writeCount1 == 0 || writeError1 != nil {
 		t.Errorf("Unexpected write error")
-	} 
+	}
 
 	readCount1, readError1 := clientConn.Read(buffer)
 
 	if readCount1 == 0 || readError1 != nil {
 		t.Errorf("Unexpected read error")
-	} 
+	}
 
 	response1 := string(buffer[:readCount1])
 
@@ -268,13 +268,13 @@ func TestIdleTimeoutIsExtended(t *testing.T) {
 
 	if writeCount2 == 0 || writeError2 != nil {
 		t.Errorf("Unexpected write error")
-	} 
+	}
 
 	readCount2, readError2 := clientConn.Read(buffer)
 
 	if readCount2 == 0 || readError2 != nil {
 		t.Errorf("Unexpected read error")
-	} 
+	}
 
 	response2 := string(buffer[:readCount2])
 
