@@ -1,19 +1,38 @@
 package tcphandler
 
 import (
+	"errors"
 	"io"
 	"net"
 	"strings"
+	"time"
 )
 
 func HandleConnection(conn net.Conn) error {
+	return HandleConnectionWithTimeout(conn, 0)
+}
+
+func HandleConnectionWithTimeout(
+	conn net.Conn,
+	idleTimeout time.Duration,
+) error {
 	defer conn.Close()
 
 	bufferSize := 100
 	buffer := make([]byte, bufferSize)
 	var requestBuilder strings.Builder
 
+	setDeadlineError := conn.SetReadDeadline(time.Time{})
+
 	for {
+		if idleTimeout > 0 && setDeadlineError == nil {
+			setDeadlineError = conn.SetReadDeadline(time.Now().Add(idleTimeout))
+		}
+
+		if setDeadlineError != nil && !errors.Is(setDeadlineError, io.ErrClosedPipe) {
+			return setDeadlineError
+		}
+
 		byteCount, err := conn.Read(buffer)
 
 		if err != nil && err != io.EOF {
